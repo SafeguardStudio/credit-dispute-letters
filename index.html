@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#4f46e5">
+  <title>Credit Dispute Letter Maker: free letters that cite the right law</title>
+  <meta name="description" content="Free, private credit dispute letter maker. Bureau disputes, direct disputes, debt validation, goodwill, pay-for-delete and identity theft blocks, with verified law citations and bureau mailing addresses. Runs entirely in your browser.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Cpath d='M10 8h9l4 4v12H10z' fill='white'/%3E%3Cpath d='M13 17h7M13 20.5h7' stroke='%234f46e5' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#wizard">Skip to the letter maker</a>
+
+  <header class="top">
+    <div class="wrap top-inner">
+      <div class="brand">
+        <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M10 8h9l4 4v12H10z" fill="#fff"/><path d="M13 17h7M13 20.5h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span>Credit Dispute Letters</span>
+      </div>
+      <span class="pill" title="Nothing you type is sent anywhere">
+        <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M10 1.5l7 2.6v5.3c0 4.2-2.8 7.4-7 9.1-4.2-1.7-7-4.9-7-9.1V4.1l7-2.6zm-1.1 11.2l4.6-4.6-1.2-1.2-3.4 3.4-1.6-1.6-1.2 1.2 2.8 2.8z"/></svg>
+        <span class="pill-long">100% in your browser</span><span class="pill-short">In your browser</span>
+      </span>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <h1>Dispute credit report errors in writing.</h1>
+      <p class="lead">Pick the letter you need, fill in your details, and get a professional letter that cites the right federal law, with the credit bureau mailing addresses and a checklist for sending it.</p>
+      <ul class="hero-points">
+        <li>6 letter types</li>
+        <li>Free, no account, no tracking</li>
+        <li>Laws and addresses checked <span id="checked-on"></span></li>
+      </ul>
+      <p class="hero-cta"><button type="button" class="btn small" id="try-example">See an example letter</button></p>
+    </section>
+
+    <section class="wrap disclaimer" aria-label="Disclaimer">
+      <p><strong>Educational tool, not legal advice.</strong> This site is not a law firm or a credit repair organization, and it cannot guarantee any result. Only dispute information you honestly believe is wrong. If your situation is complicated, or you are being sued, talk to a consumer-law attorney or a legal aid office.</p>
+    </section>
+
+    <div class="wrap app" id="wizard">
+      <section class="panel card" aria-labelledby="wiz-h">
+        <div class="wiz-head">
+          <h2 id="wiz-h" class="sr">Build your letter</h2>
+          <ol class="steps" id="steps" aria-label="Steps">
+            <li><button type="button" data-go="1" class="step-btn"><span class="num">1</span><span class="lbl">Letter</span></button></li>
+            <li><button type="button" data-go="2" class="step-btn"><span class="num">2</span><span class="lbl">You</span></button></li>
+            <li><button type="button" data-go="3" class="step-btn"><span class="num">3</span><span class="lbl">Account</span></button></li>
+            <li><button type="button" data-go="4" class="step-btn"><span class="num">4</span><span class="lbl">Send</span></button></li>
+          </ol>
+          <a class="jump" href="#preview">View letter ↓</a>
+        </div>
+
+        <form id="form" autocomplete="off" novalidate>
+          <!-- Step 1 -->
+          <div class="step" data-step="1">
+            <h3>What kind of letter do you need?</h3>
+            <fieldset class="types" id="types">
+              <legend class="sr">Letter type</legend>
+            </fieldset>
+            <p class="hint">Not sure? If the information is wrong, start with a <strong>bureau dispute</strong> and a <strong>direct dispute</strong> to the company. If it is accurate but hurts you, try a goodwill request.</p>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="step" data-step="2" hidden>
+            <h3>About you</h3>
+            <p class="hint lead-hint">This goes in the letter's sender block. It stays in your browser. Your date of birth and Social Security digits are <strong>never saved</strong>, even as a draft.</p>
+            <div class="grid g2">
+              <label class="span2">Full name <span class="req">*</span>
+                <input name="name" type="text" autocomplete="off" placeholder="Jane Q. Example">
+              </label>
+              <label class="span2">Street address <span class="req">*</span>
+                <input name="street" type="text" autocomplete="off" placeholder="123 Example Street, Apt 4">
+              </label>
+              <label>City
+                <input name="city" type="text" autocomplete="off" placeholder="Anytown">
+              </label>
+              <div class="grid g2 inner">
+                <label>State
+                  <input name="st" type="text" maxlength="2" autocomplete="off" placeholder="NV" class="upper">
+                </label>
+                <label>ZIP
+                  <input name="zip" type="text" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="00000">
+                </label>
+              </div>
+              <label>Phone <span class="opt">optional</span>
+                <input name="phone" type="tel" autocomplete="off" placeholder="Leave blank if you prefer mail only">
+              </label>
+              <label>Email <span class="opt">optional</span>
+                <input name="email" type="email" autocomplete="off" placeholder="you@example.com">
+              </label>
+              <label data-show="bureau idtheft">Date of birth <span class="opt">not saved</span>
+                <input name="dob" type="text" autocomplete="off" placeholder="January 1, 1980">
+              </label>
+              <label data-show="bureau idtheft">Last 4 of SSN <span class="opt">not saved</span>
+                <input name="ssn4" type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="0000">
+              </label>
+            </div>
+            <p class="hint" data-show="bureau idtheft">Bureaus use your name, address, date of birth and SSN to find your file. Only the last 4 digits go in the letter. Add the full number by hand if a bureau asks for it.</p>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="step" data-step="3" hidden>
+            <h3 id="acct-h">The account</h3>
+            <p class="hint lead-hint" id="acct-hint"></p>
+            <div class="grid g2">
+              <div class="span2" data-show="bureau idtheft">
+                <span class="field-label" id="bureau-label">Which bureau is this letter for?</span>
+                <div class="seg" role="group" aria-labelledby="bureau-label" data-bureau-seg></div>
+                <p class="hint">Disputing with all three? Make one letter per bureau. Switch here and print each one.</p>
+              </div>
+              <label class="span2" data-show="bureau furnisher">What's wrong?
+                <select name="reason" id="reason"></select>
+              </label>
+              <label class="span2"><span id="company-label">Company name</span> <span class="req">*</span>
+                <input name="company" type="text" autocomplete="off" placeholder="Example Card Bank">
+              </label>
+              <label>Account number <span class="opt">last 4 only</span>
+                <input name="acctNum" type="text" autocomplete="off" placeholder="1234">
+              </label>
+              <label data-show="validation p4d">Original creditor <span class="opt">if listed</span>
+                <input name="origCreditor" type="text" autocomplete="off" placeholder="Example Card Bank">
+              </label>
+              <label class="span2" data-show="furnisher validation goodwill p4d"><span id="addr-label">Their mailing address</span>
+                <textarea name="toAddress" rows="3" placeholder="PO Box 0000&#10;Anytown, ST 00000"></textarea>
+                <span class="hint" id="addr-hint"></span>
+              </label>
+              <label data-show="bureau furnisher" data-reason="balance">What your report shows
+                <input name="reportedVal" type="text" autocomplete="off" placeholder="$2,400 past due">
+              </label>
+              <label data-show="bureau furnisher" data-reason="balance">What it should show
+                <input name="correctVal" type="text" autocomplete="off" placeholder="$0, paid in full">
+              </label>
+              <label class="span2" data-when><span id="when-label">When</span>
+                <input name="when" type="text" autocomplete="off" id="when-input">
+              </label>
+              <div class="span2" data-show="validation">
+                <label>Date you received their first notice
+                  <input name="noticeDate" type="date">
+                </label>
+                <p class="window" id="window" role="status" aria-live="polite" hidden></p>
+              </div>
+              <label data-show="validation p4d"><span id="amt-label">Amount they say you owe</span>
+                <input name="debtAmount" type="text" autocomplete="off" placeholder="$1,860.00">
+              </label>
+              <label data-show="p4d">Your offer
+                <input name="offerAmount" type="text" autocomplete="off" placeholder="$930.00">
+              </label>
+              <label class="span2" data-show="goodwill">Where the account stands now
+                <input name="standing" type="text" autocomplete="off" placeholder="Paid on time every month since February 2025">
+              </label>
+              <label data-show="idtheft">FTC report number
+                <input name="ftcReport" type="text" autocomplete="off" placeholder="From IdentityTheft.gov">
+              </label>
+              <label data-show="idtheft">Police report no. <span class="opt">optional</span>
+                <input name="policeReport" type="text" autocomplete="off">
+              </label>
+              <label class="span2" data-explain><span id="explain-label">Explain in your own words</span>
+                <textarea name="explanation" rows="5"></textarea>
+                <span class="hint" id="explain-hint"></span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="step" data-step="4" hidden>
+            <h3>Review and send</h3>
+            <p class="hint lead-hint">Read the letter on the right. Fill any <mark class="ph">[highlighted blanks]</mark>, sign it, and mail it.</p>
+            <div class="callout" id="timeline"></div>
+            <h4>Before you mail it</h4>
+            <ul class="checklist" id="checklist"></ul>
+            <h4>Enclosures for this letter</h4>
+            <ul class="plain" id="enclosures"></ul>
+            <div class="row">
+              <button type="button" class="btn primary" id="print-btn">Print letter</button>
+              <button type="button" class="btn" id="copy-btn2">Copy text</button>
+            </div>
+          </div>
+
+          <div class="nav">
+            <button type="button" class="btn" id="back">← Back</button>
+            <span class="spacer"></span>
+            <button type="button" class="btn primary" id="next">Next →</button>
+          </div>
+        </form>
+
+        <p class="draft-note">Drafts are saved only in this browser (localStorage). <button type="button" class="linkbtn" id="clear-all">Clear saved data</button> <span class="status" id="clear-status" role="status"></span></p>
+      </section>
+
+      <aside class="preview" id="preview" aria-labelledby="prev-h">
+        <div class="preview-bar">
+          <h2 id="prev-h">Your letter</h2>
+          <div class="seg seg-sm" role="group" aria-label="Bureau" data-bureau-seg data-preview-seg></div>
+        </div>
+        <p class="ex-note" id="ex-note" hidden>Example data. This is a made-up person. Replace it with your own details.
+          <button type="button" class="linkbtn" id="clear-example">Clear the example</button></p>
+        <div class="paper-wrap">
+          <article class="paper" id="paper" aria-live="polite"></article>
+        </div>
+        <div class="preview-actions">
+          <span class="blanks" id="blanks"></span>
+          <span class="spacer"></span>
+          <button type="button" class="btn small" id="copy-btn">Copy</button>
+          <button type="button" class="btn small" id="dl-btn">Download .txt</button>
+          <button type="button" class="btn small primary" id="print-btn2">Print</button>
+          <span class="status" id="copy-status" role="status"></span>
+        </div>
+      </aside>
+    </div>
+
+    <section class="wrap" id="tips" aria-labelledby="tips-h">
+      <div class="section-head">
+        <h2 id="tips-h">How to send it so it counts</h2>
+        <p class="sub">A good letter helps. A paper trail helps more.</p>
+      </div>
+      <div class="tips-grid">
+        <div class="card tip">
+          <h3>Mail it certified, with a return receipt</h3>
+          <p>Use USPS Certified Mail with Return Receipt. You get a tracking number and a signed card showing who received it and when. That date starts the clock on the response deadline.</p>
+        </div>
+        <div class="card tip">
+          <h3>Send copies, never originals</h3>
+          <p>Enclose photocopies of statements, IDs and reports. Keep the originals, a copy of your letter, and your mailing receipt in one folder.</p>
+        </div>
+        <div class="card tip">
+          <h3>Know the timeline</h3>
+          <ul class="plain">
+            <li><strong>30 days</strong> for a bureau or a company to investigate a dispute, counted from when they receive it (15 U.S.C. § 1681i(a)(1)(A)).</li>
+            <li><strong>45 days</strong> if you send more relevant information during those 30 days (§ 1681i(a)(1)(B)).</li>
+            <li><strong>5 business days</strong> after they finish to send you the results (§ 1681i(a)(6)(A)).</li>
+            <li><strong>4 business days</strong> for an identity theft block (§ 1681c-2(a)).</li>
+            <li><strong>30 days</strong> to dispute a debt after a collector's first notice (§ 1692g).</li>
+          </ul>
+        </div>
+        <div class="card tip">
+          <h3>Dispute with both sides</h3>
+          <p>The CFPB recommends disputing with the credit bureau and with the company that supplied the information. Use a bureau dispute and a direct dispute together. Write it in your own words. A company doesn't have to investigate a direct dispute that comes from a credit repair organization or its form (12 C.F.R. § 1022.43(b)(2)).</p>
+        </div>
+        <div class="card tip">
+          <h3>If they don't fix it: escalate</h3>
+          <ul class="plain">
+            <li>File a complaint at the <a href="https://www.consumerfinance.gov/complaint/" target="_blank" rel="noopener noreferrer">CFPB complaint portal</a>. They forward it to the company and work to get you a response.</li>
+            <li>If an item stays, add a short statement of dispute to your file (15 U.S.C. § 1681i(b)).</li>
+            <li>Consider a consumer-law attorney or legal aid. The FCRA lets people sue over violations (15 U.S.C. §§ 1681n–1681o).</li>
+          </ul>
+        </div>
+        <div class="card tip">
+          <h3>Get your free reports first</h3>
+          <p>You can get a free report from each bureau every week at <a href="https://www.annualcreditreport.com/" target="_blank" rel="noopener noreferrer">AnnualCreditReport.com</a>, the official site. Check all three. Errors often show up at only one.</p>
+        </div>
+        <div class="card tip">
+          <h3>Watch out for “credit repair” promises</h3>
+          <p>The CFPB says there is no reason to pay someone to dispute for you, because it is already a free legal right. Accurate negative information generally stays for seven years, and some items, like bankruptcies, stay longer (10 years for most bankruptcies, § 1681c(a)(1)).</p>
+        </div>
+        <div class="card tip">
+          <h3>Identity theft? Do these too</h3>
+          <p>Report it at <a href="https://www.identitytheft.gov/" target="_blank" rel="noopener noreferrer">IdentityTheft.gov</a>, place a free fraud alert, and consider a free security freeze (15 U.S.C. § 1681c-1(i)).</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap" id="addresses" aria-labelledby="addr-h">
+      <div class="section-head">
+        <h2 id="addr-h">Bureau mailing addresses</h2>
+        <p class="sub">Copied from each bureau's own page or the FTC's IdentityTheft.gov. Checked <span id="checked-on-3"></span>. Addresses change, so look at the bureau's page before you mail.</p>
+      </div>
+      <div class="card">
+        <div class="table-scroll">
+          <table class="addr-table">
+            <thead><tr><th scope="col">Bureau</th><th scope="col">Disputes by mail</th><th scope="col">Identity theft blocks</th></tr></thead>
+            <tbody id="addr-body"></tbody>
+          </table>
+        </div>
+        <p class="hint">The identity theft addresses are the ones IdentityTheft.gov lists for blocking requests. Online disputes are also available at each bureau's site and are fine for simple fixes. Mail gives you the strongest paper trail.</p>
+      </div>
+    </section>
+
+    <section class="wrap" id="sources" aria-labelledby="src-h">
+      <div class="section-head">
+        <h2 id="src-h">Sources we checked</h2>
+        <p class="sub">Every citation in the letters was read against the official text on <span id="checked-on-2"></span> (Cornell's Legal Information Institute, which mirrors the U.S. Code and the eCFR).</p>
+      </div>
+      <div class="card">
+        <ul class="sources" id="sources-list"></ul>
+      </div>
+    </section>
+
+    <section class="wrap card" id="privacy" aria-labelledby="priv-h">
+      <h2 id="priv-h">Your privacy</h2>
+      <ul class="privacy-list">
+        <li><strong>No backend.</strong> Nothing you type is sent to a server. There isn't one.</li>
+        <li><strong>No tracking.</strong> No analytics, cookies, ads, web fonts or third-party scripts.</li>
+        <li><strong>Enforced by the page.</strong> A Content Security Policy blocks the page from making network requests, even by mistake.</li>
+        <li><strong>Drafts stay local.</strong> We save your draft in this browser's localStorage so a refresh doesn't wipe it. Your date of birth and SSN digits are never saved. “Clear saved data” deletes everything.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <p>Made by Chris Deeds (<a href="https://github.com/SafeguardStudio" target="_blank" rel="noopener noreferrer">SafeguardStudio</a>) · Built with <strong>Grok</strong> · MIT licensed</p>
+      <p class="more">More from Safeguard Studio:
+        <a href="https://safeguardstudio.github.io/optout-helper/" target="_blank" rel="noopener noreferrer">OptOut Helper</a> ·
+        <a href="https://safeguardstudio.github.io/scam-checker/" target="_blank" rel="noopener noreferrer">Scam Checker</a>
+      </p>
+      <p class="small">Educational use only, not legal advice. Laws and bureau addresses change. Check the official sources linked above.</p>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="letters.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
